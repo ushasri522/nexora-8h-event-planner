@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NEXORA 8H - Event Plan</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-mark">N</span>
+
+                <span>
+                    NEXORA
+                    <small>8H</small>
+                </span>
+            </div>
+
+            <p class="side-label">
+                EVENT CONTROL
+            </p>
+
+            <a
+                href="/"
+                class="nav-link"
+            >
+                ◈ Plan Again
+            </a>
+
+            <a
+                href="#timeline"
+                class="nav-link"
+            >
+                ◷ 8H Timeline
+            </a>
+
+            <a
+                href="#suggestions"
+                class="nav-link"
+            >
+                ⚡ Suggestions
+            </a>
+
+            <div class="sidebar-bottom">
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    Plan Generated
+                </div>
+
+                <p>
+                    Event intelligence is ready
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+
+                    <p class="eyebrow cyan-text">
+                        GENERATED EVENT INTELLIGENCE
+                    </p>
+
+                    <h1>
+                        {{ result.event_name }}
+                    </h1>
+
+                    <p class="muted-text">
+                        {{ result.event_type }}
+                        ·
+                        {{ result.participants }}
+                        participants
+                    </p>
+
+                </div>
+
+                <div class="readiness-badge">
+                    <span class="live-dot"></span>
+                    PLAN READY
+                </div>
+
+            </header>
+
+
+            <!-- HERO CARD -->
+            <section class="hero-card result-hero">
+
+                <div>
+
+                    <p class="eyebrow">
+                        EVENT PULSE ENGINE
+                    </p>
+
+                    <h2>
+                        Your event has a
+                        <span>{{ result.vibe }}</span>
+                        vibe.
+                    </h2>
+
+                    <p class="hero-text">
+                        NEXORA analyzed your budget, activities,
+                        audience energy, and event readiness.
+                    </p>
+
+                </div>
+
+                <div class="pulse-score">
+
+                    <span>
+                        {{ result.energy_score }}
+                    </span>
+
+                    <small>
+                        /100 PULSE
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- METRICS -->
+            <section class="metric-grid">
+
+                <!-- BUDGET -->
+                <div class="metric-card">
+
+                    <span class="metric-label">
+                        BUDGET STATUS
+                    </span>
+
+                    <strong class="{{ result.budget_class }}">
+                        {{ result.budget_status }}
+                    </strong>
+
+                    <small>
+                        Budget:
+                        ₹{{ "%.2f"|format(result.budget) }}
+                    </small>
+
+                </div>
+
+
+                <!-- TOTAL COST -->
+                <div class="metric-card">
+
+                    <span class="metric-label">
+                        TOTAL COST
+                    </span>
+
+                    <strong>
+                        ₹{{ "%.2f"|format(result.total_cost) }}
+                    </strong>
+
+                    <small>
+                        Food:
+                        ₹{{ "%.2f"|format(result.food_total) }}
+                    </small>
+
+                </div>
+
+
+                <!-- BALANCE -->
+                <div class="metric-card">
+
+                    <span class="metric-label">
+                        BALANCE
+                    </span>
+
+                    <strong class="{% if result.balance >= 0 %}good{% else %}danger{% endif %}">
+                        ₹{{ "%.2f"|format(result.balance) }}
+                    </strong>
+
+                    <small>
+                        Remaining amount
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD -->
+            <section class="dashboard-grid">
+
+                <!-- EVENT HEALTH -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                EVENT HEALTH
+                            </p>
+
+                            <h2>
+                                Readiness overview
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EVENT PULSE -->
+                    <div class="health-row">
+
+                        <span>
+                            Event Pulse
+                        </span>
+
+                        <strong class="{{ result.vibe_class }}">
+                            {{ result.energy_score }}%
+                        </strong>
+
+                    </div>
+
+
+                    <!-- ENERGY METER -->
+                    <div class="health-meter">
+
+                        <div
+                            class="meter-fill"
+                            data-energy="{{ result.energy_score }}"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- SAFETY -->
+                    <div class="health-row">
+
+                        <span>
+                            Safety Status
+                        </span>
+
+                        <strong class="{{ result.safety_class }}">
+                            {{ result.safety_status }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- VOLUNTEER -->
+                    <div class="health-row">
+
+                        <span>
+                            Volunteer Status
+                        </span>
+
+                        <strong class="{{ result.volunteer_class }}">
+                            {{ result.volunteer_status }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECOMMENDATION -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                RECOMMENDATION
+                            </p>
+
+                            <h2>
+                                Best activities
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="recommended-box">
+
+                        <span class="recommend-icon">
+                            ✦
+                        </span>
+
+                        <p>
+                            {{ result.recommended }}
+                        </p>
+
+                    </div>
+
+
+                    <p class="muted-text">
+                        These activities are selected according to
+                        your event type.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- TIMELINE + SUGGESTIONS -->
+            <section
+                class="dashboard-grid"
+                id="timeline"
+            >
+
+                <!-- TIMELINE -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                RUN OF SHOW
+                            </p>
+
+                            <h2>
+                                8-hour event flow
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline">
+
+
+                        <!-- 09:00 -->
+                        <div class="timeline-item">
+
+                            <span class="time">
+                                09:00
+                            </span>
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <strong>
+                                    Registration &amp; Welcome
+                                </strong>
+
+                                <p>
+                                    Welcome participants and provide
+                                    event information.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- 10:00 -->
+                        <div class="timeline-item">
+
+                            <span class="time">
+                                10:00
+                            </span>
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <strong>
+                                    Main Event Session
+                                </strong>
+
+                                <p>
+                                    Conduct the main technical or
+                                    cultural activity.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- 12:00 -->
+                        <div class="timeline-item pulse-item">
+
+                            <span class="time">
+                                12:00
+                            </span>
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <strong>
+                                    Energy Break
+                                </strong>
+
+                                <p>
+                                    Use dance, music, quiz, or games
+                                    to keep the audience active.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- 13:00 -->
+                        <div class="timeline-item">
+
+                            <span class="time">
+                                13:00
+                            </span>
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <strong>
+                                    Lunch &amp; Networking
+                                </strong>
+
+                                <p>
+                                    Give participants time to relax
+                                    and connect.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- 14:30 -->
+                        <div class="timeline-item">
+
+                            <span class="time">
+                                14:30
+                            </span>
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <strong>
+                                    Interactive Activities
+                                </strong>
+
+                                <p>
+                                    Conduct quiz, games, open mic,
+                                    or project showcase.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- 16:00 -->
+                        <div class="timeline-item">
+
+                            <span class="time">
+                                16:00
+                            </span>
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <strong>
+                                    Finale &amp; Awards
+                                </strong>
+
+                                <p>
+                                    Announce winners and close the
+                                    event with a memorable moment.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SMART SUGGESTIONS -->
+                <div
+                    class="panel"
+                    id="suggestions"
+                >
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                EVENT PULSE ENGINE
+                            </p>
+
+                            <h2>
+                                Smart suggestions
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    {% for suggestion in suggestions %}
+
+                        <div class="suggestion-item">
+
+                            <span>
+                                +
+                            </span>
+
+                            <p>
+                                {{ suggestion }}
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+
+                    <div class="rescue-box">
+
+                        <span>
+                            ⚡
+                        </span>
+
+                        <p>
+                            If audience energy drops after lunch,
+                            add a short dance battle or live quiz.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXPENSE BREAKDOWN -->
+            <section class="panel expense-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            RESOURCE MAP
+                        </p>
+
+                        <h2>
+                            Expense breakdown
+                        </h2>
+
+                    </div>
+
+
+                    <a
+                        href="/"
+                        class="small-button"
+                    >
+                        PLAN AGAIN
+                    </a>
+
+                </div>
+
+
+                <div class="expense-grid">
+
+
+                    <!-- FOOD -->
+                    <div class="expense-row">
+
+                        <span>
+                            Food
+                        </span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(result.food_total) }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- HALL RENT -->
+                    <div class="expense-row">
+
+                        <span>
+                            Hall Rent
+                        </span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(result.hall_rent) }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- PRIZE MONEY -->
+                    <div class="expense-row">
+
+                        <span>
+                            Prize Money
+                        </span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(result.prize_money) }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- DECORATION -->
+                    <div class="expense-row">
+
+                        <span>
+                            Decoration
+                        </span>
+
+                        <strong>
+                            ₹{{ "%.2f"|format(result.decoration_cost) }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ENERGY METER SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const meters = document.querySelectorAll(".meter-fill");
+
+            meters.forEach(function (meter) {
+
+                let energy = Number(meter.dataset.energy);
+
+                if (isNaN(energy)) {
+                    energy = 0;
+                }
+
+                energy = Math.max(0, Math.min(100, energy));
+
+                meter.style.width = energy + "%";
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

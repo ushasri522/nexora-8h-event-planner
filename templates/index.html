@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NEXORA 8H - Plan Event</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-mark">N</span>
+
+                <span>
+                    NEXORA
+                    <small>8H</small>
+                </span>
+            </div>
+
+            <p class="side-label">
+                EVENT CONTROL
+            </p>
+
+            <a
+                href="/"
+                class="nav-link active"
+            >
+                ◈ Plan Event
+            </a>
+
+            <a
+                href="#activities"
+                class="nav-link"
+            >
+                ✦ Activities
+            </a>
+
+            <a
+                href="#budget"
+                class="nav-link"
+            >
+                ◷ Budget
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    Planning Mode
+                </div>
+
+                <p>
+                    Smart campus event operating system
+                </p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">
+                        SMART EVENT OPERATING SYSTEM
+                    </p>
+
+                    <h1>
+                        Plan the vibe. Control the day.
+                    </h1>
+                </div>
+
+                <div class="top-date">
+                    <span class="live-dot"></span>
+                    8-HOUR EVENT MODE
+                </div>
+            </header>
+
+            <section class="hero-card">
+                <div>
+                    <p class="eyebrow cyan-text">
+                        NEXORA 8H
+                    </p>
+
+                    <h2>
+                        Build an unforgettable
+                        <span>campus experience.</span>
+                    </h2>
+
+                    <p class="hero-text">
+                        Plan your event, assign volunteers,
+                        and generate a complete event dashboard.
+                    </p>
+                </div>
+
+                <div class="hero-orbit">
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-core">8H</div>
+                </div>
+            </section>
+
+            <form
+                method="POST"
+                class="planning-form"
+            >
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">
+                                01 / EVENT IDENTITY
+                            </p>
+
+                            <h2>
+                                Tell us about your event
+                            </h2>
+                        </div>
+
+                        <span class="panel-number">
+                            01
+                        </span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="event_name">
+                                Event Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="event_name"
+                                name="event_name"
+                                placeholder="Rhythm & Code 2026"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="event_type">
+                                Event Type
+                            </label>
+
+                            <select
+                                id="event_type"
+                                name="event_type"
+                                required
+                            >
+                                <option value="">
+                                    Choose event type
+                                </option>
+
+                                <option value="Cultural Fest">
+                                    Cultural Fest
+                                </option>
+
+                                <option value="Technical Fest">
+                                    Technical Fest
+                                </option>
+
+                                <option value="Freshers Party">
+                                    Freshers Party
+                                </option>
+
+                                <option value="Club Event">
+                                    Club Event
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="participants">
+                                Participants
+                            </label>
+
+                            <input
+                                type="number"
+                                id="participants"
+                                name="participants"
+                                placeholder="150"
+                                min="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="start_time">
+                                Event Start Time
+                            </label>
+
+                            <input
+                                type="time"
+                                id="start_time"
+                                name="start_time"
+                                value="09:00"
+                                required
+                            >
+                        </div>
+                    </div>
+                </section>
+
+                <section
+                    class="panel"
+                    id="activities"
+                >
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">
+                                02 / EVENT EXPERIENCE
+                            </p>
+
+                            <h2>
+                                Choose your vibe elements
+                            </h2>
+                        </div>
+
+                        <span class="panel-number">
+                            02
+                        </span>
+                    </div>
+
+                    <div class="activity-grid">
+                        <label class="activity-card">
+                            <input
+                                type="checkbox"
+                                name="dance"
+                                value="yes"
+                            >
+
+                            <span class="activity-icon">
+                                ◉
+                            </span>
+
+                            <span class="activity-name">
+                                Dance Performance
+                            </span>
+
+                            <span class="activity-points">
+                                +20 energy
+                            </span>
+                        </label>
+
+                        <label class="activity-card">
+                            <input
+                                type="checkbox"
+                                name="music"
+                                value="yes"
+                            >
+
+                            <span class="activity-icon">
+                                ♫
+                            </span>
+
+                            <span class="activity-name">
+                                Music / DJ
+                            </span>
+
+                            <span class="activity-points">
+                                +15 energy
+                            </span>
+                        </label>
+
+                        <label class="activity-card">
+                            <input
+                                type="checkbox"
+                                name="quiz"
+                                value="yes"
+                            >
+
+                            <span class="activity-icon">
+                                ?
+                            </span>
+
+                            <span class="activity-name">
+                                Live Quiz
+                            </span>
+
+                            <span class="activity-points">
+                                +15 energy
+                            </span>
+                        </label>
+
+                        <label class="activity-card">
+                            <input
+                                type="checkbox"
+                                name="games"
+                                value="yes"
+                            >
+
+                            <span class="activity-icon">
+                                ✦
+                            </span>
+
+                            <span class="activity-name">
+                                Audience Games
+                            </span>
+
+                            <span class="activity-points">
+                                +10 energy
+                            </span>
+                        </label>
+                    </div>
+                </section>
+
+                <section
+                    class="panel"
+                    id="budget"
+                >
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">
+                                03 / RESOURCE MAP
+                            </p>
+
+                            <h2>
+                                Plan your budget
+                            </h2>
+                        </div>
+
+                        <span class="panel-number">
+                            03
+                        </span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="food_cost">
+                                Food / Person
+                            </label>
+
+                            <input
+                                type="number"
+                                id="food_cost"
+                                name="food_cost"
+                                placeholder="200"
+                                min="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="hall_rent">
+                                Hall Rent
+                            </label>
+
+                            <input
+                                type="number"
+                                id="hall_rent"
+                                name="hall_rent"
+                                placeholder="8000"
+                                min="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="prize_money">
+                                Prize Money
+                            </label>
+
+                            <input
+                                type="number"
+                                id="prize_money"
+                                name="prize_money"
+                                placeholder="10000"
+                                min="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="decoration_cost">
+                                Decoration Cost
+                            </label>
+
+                            <input
+                                type="number"
+                                id="decoration_cost"
+                                name="decoration_cost"
+                                placeholder="5000"
+                                min="0"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="budget">
+                                Available Budget
+                            </label>
+
+                            <input
+                                type="number"
+                                id="budget"
+                                name="budget"
+                                placeholder="70000"
+                                min="0"
+                                required
+                            >
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">
+                                04 / TEAM CONTROL
+                            </p>
+
+                            <h2>
+                                Assign your volunteers
+                            </h2>
+                        </div>
+
+                        <span class="panel-number">
+                            04
+                        </span>
+                    </div>
+
+                    <p class="muted-text form-description">
+                        Enter volunteer names and assign roles.
+                    </p>
+
+                    <div class="volunteer-form">
+                        <div class="volunteer-row">
+                            <div class="volunteer-number">
+                                01
+                            </div>
+
+                            <div class="input-group">
+                                <label for="volunteer_1_name">
+                                    Volunteer Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="volunteer_1_name"
+                                    name="volunteer_1_name"
+                                    placeholder="Rahul"
+                                >
+                            </div>
+
+                            <div class="input-group">
+                                <label for="volunteer_1_role">
+                                    Assigned Role
+                                </label>
+
+                                <select
+                                    id="volunteer_1_role"
+                                    name="volunteer_1_role"
+                                >
+                                    <option value="Stage Manager">
+                                        Stage Manager
+                                    </option>
+
+                                    <option value="Registration Team">
+                                        Registration Team
+                                    </option>
+
+                                    <option value="Food Team">
+                                        Food Team
+                                    </option>
+
+                                    <option value="Technical Team">
+                                        Technical Team
+                                    </option>
+
+                                    <option value="Safety Team">
+                                        Safety Team
+                                    </option>
+
+                                    <option value="Cultural Team">
+                                        Cultural Team
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="volunteer-row">
+                            <div class="volunteer-number">
+                                02
+                            </div>
+
+                            <div class="input-group">
+                                <label for="volunteer_2_name">
+                                    Volunteer Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="volunteer_2_name"
+                                    name="volunteer_2_name"
+                                    placeholder="Anu"
+                                >
+                            </div>
+
+                            <div class="input-group">
+                                <label for="volunteer_2_role">
+                                    Assigned Role
+                                </label>
+
+                                <select
+                                    id="volunteer_2_role"
+                                    name="volunteer_2_role"
+                                >
+                                    <option value="Stage Manager">
+                                        Stage Manager
+                                    </option>
+
+                                    <option value="Registration Team">
+                                        Registration Team
+                                    </option>
+
+                                    <option value="Food Team">
+                                        Food Team
+                                    </option>
+
+                                    <option value="Technical Team">
+                                        Technical Team
+                                    </option>
+
+                                    <option value="Safety Team">
+                                        Safety Team
+                                    </option>
+
+                                    <option value="Cultural Team">
+                                        Cultural Team
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="volunteer-row">
+                            <div class="volunteer-number">
+                                03
+                            </div>
+
+                            <div class="input-group">
+                                <label for="volunteer_3_name">
+                                    Volunteer Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="volunteer_3_name"
+                                    name="volunteer_3_name"
+                                    placeholder="Kiran"
+                                >
+                            </div>
+
+                            <div class="input-group">
+                                <label for="volunteer_3_role">
+                                    Assigned Role
+                                </label>
+
+                                <select
+                                    id="volunteer_3_role"
+                                    name="volunteer_3_role"
+                                >
+                                    <option value="Stage Manager">
+                                        Stage Manager
+                                    </option>
+
+                                    <option value="Registration Team">
+                                        Registration Team
+                                    </option>
+
+                                    <option value="Food Team">
+                                        Food Team
+                                    </option>
+
+                                    <option value="Technical Team">
+                                        Technical Team
+                                    </option>
+
+                                    <option value="Safety Team">
+                                        Safety Team
+                                    </option>
+
+                                    <option value="Cultural Team">
+                                        Cultural Team
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <button
+                    type="submit"
+                    class="plan-button"
+                >
+                    <span>
+                        ANALYZE & GENERATE PLAN
+                    </span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+                </button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
